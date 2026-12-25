@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#21130f">
+  <title>Merry Christmas, Samantha ❤️</title>
+  <style>
+    :root {
+      --bg: #1b100e;
+      --panel: rgba(65, 39, 32, .78);
+      --gold: #d6a94d;
+      --rose: #d64268;
+      --cream: #f8eee3;
+      --muted: #cbb9ad;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--cream);
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(122,75,42,.25), transparent 48%),
+        linear-gradient(160deg, #17100e, #2d1714 58%, #1b100e);
+      overflow-x: hidden;
+    }
+    .snow, .sparkles { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .flake { position: absolute; top: -20px; color: #f7e8d4; opacity: .75; animation: fall linear infinite; }
+    @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+    main { position: relative; z-index: 1; width: min(760px, calc(100% - 28px)); margin: 0 auto; padding: 46px 0 28px; text-align: center; }
+    .eyebrow {
+      display: inline-block; padding: 11px 22px; border: 1px solid rgba(214,169,77,.55);
+      border-radius: 999px; color: var(--gold); letter-spacing: .32em; font-size: 11px;
+      text-transform: uppercase; background: rgba(77,48,28,.35);
+    }
+    h1 { font-size: clamp(2.5rem, 8vw, 4.7rem); line-height: 1.03; margin: 35px 0 8px; letter-spacing: -.045em; }
+    .script { color: var(--rose); font-style: italic; font-size: clamp(2rem, 7vw, 3.2rem); margin: 0 0 22px; }
+    .intro { max-width: 590px; margin: 0 auto 30px; color: #d7c8bd; font-size: clamp(1.08rem, 3.5vw, 1.35rem); line-height: 1.7; }
+    .card {
+      position: relative; border: 1px solid rgba(214,169,77,.38); border-radius: 30px;
+      padding: clamp(23px, 5vw, 42px); background: linear-gradient(145deg, rgba(75,48,39,.83), rgba(47,29,25,.9));
+      box-shadow: 0 18px 60px rgba(0,0,0,.25); overflow: hidden;
+    }
+    .card:before { content:""; position:absolute; top:0; left:10%; right:10%; height:2px; background:linear-gradient(90deg,transparent,var(--gold),var(--rose),transparent); }
+    .message { color: #e8dcd2; font-size: clamp(1.08rem, 3.4vw, 1.28rem); line-height: 1.85; }
+    .gold-note { color: var(--gold); font-style: italic; font-size: clamp(1.12rem, 3.6vw, 1.35rem); line-height: 1.7; margin: 24px 0; }
+    .photo-wrap { margin: 26px auto 14px; max-width: 420px; }
+    .photo-wrap img { display:block; width:100%; max-height:560px; object-fit:cover; border-radius:20px; border:1px solid rgba(214,169,77,.5); box-shadow:0 12px 35px #120b09; }
+    .credit { color:#bba99c; font-size:.9rem; font-style:italic; margin-top:9px; }
+    .gift { font-size: 58px; margin: 18px 0 5px; filter: drop-shadow(0 8px 12px rgba(0,0,0,.3)); }
+    .section-title { color:var(--rose); font-style:italic; font-size:2rem; margin:34px 0 8px; }
+    .small { color:var(--muted); line-height:1.6; margin:8px auto 18px; }
+    .video-buttons { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin:20px 0; }
+    button {
+      border:0; border-radius:999px; padding:14px 22px; color:#fff7ef; font-weight:700; font-size:1rem;
+      background:linear-gradient(120deg,#9f2349,#d34368); box-shadow:0 8px 22px rgba(0,0,0,.22);
+      cursor:pointer; transition:transform .2s, filter .2s;
+    }
+    button:hover { transform:translateY(-2px); filter:brightness(1.12); }
+    button:focus-visible { outline:3px solid var(--gold); outline-offset:4px; }
+    .video-panel { display:none; margin:18px auto 8px; max-width:560px; }
+    .video-panel.open { display:block; animation:pop .35s ease; }
+    @keyframes pop { from {opacity:0; transform:translateY(10px)} to {opacity:1; transform:translateY(0)} }
+    video { width:100%; max-height:70vh; border-radius:18px; background:#090606; border:1px solid rgba(214,169,77,.4); }
+    .cheeky { margin:28px 0 4px; padding:20px; border-radius:18px; background:rgba(16,10,9,.25); border:1px dashed rgba(214,169,77,.4); }
+    .cheeky p { margin:0; line-height:1.7; font-size:1.15rem; }
+    footer { color:#9e8a7e; font-size:.9rem; margin:30px 0 0; }
+    footer strong { color:var(--gold); font-weight:normal; }
+    @media (max-width:480px) { main{padding-top:30px} .card{border-radius:23px} .video-buttons button{width:100%} }
+    @media (prefers-reduced-motion: reduce) { *, *:before, *:after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; } }
+  </style>
+</head>
+<body>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <main>
+    <div class="eyebrow">25 December · Christmas Day</div>
+    <h1>Merry Christmas,</h1>
+    <div class="script">Samantha ❤️</div>
+    <p class="intro">A little Christmas note, a few memories, and a whole lot of love from me to you.</p>
+
+    <section class="card">
+      <p class="message">
+        Hey Samantha ❤️<br><br>
+        I know you've been going through it lately, and I really hope you're feeling better soon.
+        I wish I could take the pain away, but for now I'm sending you love, good energy,
+        and a reminder that you're not forgotten.
+      </p>
+      <p class="gold-note">Take it easy, get your strength back, and let yourself heal. The world needs your smile back. 🫶🏽</p>
+
+      <div class="photo-wrap">
+        <img src="assets/samantha-photo.jpg" alt="A photo of Samantha">
+        <div class="credit">A little memory, saved with love.</div>
+      </div>
+
+      <div class="gift" aria-hidden="true">🎁</div>
+      <h2 class="section-title">A couple of memories</h2>
+      <p class="small">I left two little videos here for you.<br>Tap a button when you're ready to watch. ❤️</p>
+
+      <div class="video-buttons">
+        <button type="button" onclick="toggleVideo('video1')">▶ Open memory one</button>
+        <button type="button" onclick="toggleVideo('video2')">▶ Open memory two</button>
+      </div>
+      <div class="video-panel" id="video1">
+        <video controls playsinline preload="metadata">
+          <source src="assets/memory-one.mp4" type="video/mp4">
+          Your browser does not support this video.
+        </video>
+      </div>
+      <div class="video-panel" id="video2">
+        <video controls playsinline preload="metadata">
+          <source src="assets/memory-two.mp4" type="video/mp4">
+          Your browser does not support this video.
+        </video>
+      </div>
+
+      <div class="cheeky">
+        <p>
+          And one more thing…<br>
+          Get well soon, please. I need you back to your usual self — because you definitely still owe me a chance to hit. 😭😂❤️
+        </p>
+      </div>
+      <p class="gold-note" style="margin-bottom:0">Merry Christmas, you troublemaker. ❤️</p>
+    </section>
+    <footer>made with a little heart · Christmas 2026<br><br>Created by <strong>SHAKES</strong></footer>
+  </main>
+  <script>
+    const snow = document.getElementById('snow');
+    const symbols = ['❄','✦','·','❅'];
+    for (let i = 0; i < 34; i++) {
+      const f = document.createElement('span');
+      f.className = 'flake';
+      f.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      f.style.left = Math.random() * 100 + 'vw';
+      f.style.fontSize = (8 + Math.random() * 13) + 'px';
+      f.style.animationDuration = (8 + Math.random() * 13) + 's';
+      f.style.animationDelay = (-Math.random() * 18) + 's';
+      snow.appendChild(f);
+    }
+    function toggleVideo(id) {
+      const panel = document.getElementById(id);
+      const opening = !panel.classList.contains('open');
+      document.querySelectorAll('.video-panel').forEach(p => {
+        p.classList.remove('open');
+        const v = p.querySelector('video');
+        v.pause();
+        if (p !== panel) v.currentTime = 0;
+      });
+      if (opening) {
+        panel.classList.add('open');
+        panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+  </script>
+</body>
+</html>
